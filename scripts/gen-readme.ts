@@ -36,8 +36,6 @@ const TAG_LABELS: Record<string, string> = {
   misc: 'その他',
 };
 
-const UNTAGGED = '未分類';
-
 type Problem = { contest: string; task: string; path: string };
 
 const TAG_LINE = /\/\*\*\s*tags:(.*?)\*\//;
@@ -69,7 +67,8 @@ function collect(): Map<string, Problem[]> {
         .split(',')
         .map((t) => t.trim())
         .filter((t) => t !== '');
-      if (tags.length === 0) tags.push(UNTAGGED);
+      // タグが空の問題（未着手の問題など）は README に載せない
+      if (tags.length === 0) continue;
 
       const problem = {
         contest,
@@ -88,13 +87,12 @@ function collect(): Map<string, Problem[]> {
 function render(byTag: Map<string, Problem[]>): string {
   const known = Object.keys(TAG_LABELS).filter((t) => byTag.has(t));
   const unknown = [...byTag.keys()]
-    .filter((t) => !(t in TAG_LABELS) && t !== UNTAGGED)
+    .filter((t) => !(t in TAG_LABELS))
     .sort();
   for (const t of unknown) {
     console.warn(`warning: TAG_LABELS にないタグ "${t}" はタグ名のまま出力します`);
   }
   const order = [...known, ...unknown];
-  if (byTag.has(UNTAGGED)) order.push(UNTAGGED);
 
   // 1タグ1段落。タグ名の後ろで改行し、次の行に問題を並べる。
   // 同じコンテストの問題はまとめ、コンテストどうしは ", " で区切る

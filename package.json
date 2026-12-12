@@ -8,7 +8,9 @@
     "typecheck": "tsc --noEmit",
     "lint": "eslint src",
     "lint:fix": "eslint src --fix",
-    "readme": "node scripts/gen-readme.ts"
+    "readme": "node scripts/gen-readme.ts",
+    "new": "acc new --choice all --template ts -d \"src/contests/{ContestID}\"",
+    "t": "sh -c 'c=$0; t=$1; shift; oj t -d src/contests/$c/$t/test -c \"node src/contests/$c/$t/main.ts\" \"$@\"'"
   },
   "devDependencies": {
     "@types/node": "^26.6.5",

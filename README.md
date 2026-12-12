@@ -39,7 +39,7 @@ abc474 [C](src/contests/abc474/c/main.ts), abc478 [C](src/contests/abc478/c/main
 abc476 [D](src/contests/abc476/d/main.ts), abc482 [C](src/contests/abc482/c/main.ts)
 
 **尺取り法**<br>
-abc466 [C](src/contests/abc466/c/main.ts)
+abc466 [C](src/contests/abc466/c/main.ts), abc488 [C](src/contests/abc488/c/main.ts)
 
 **貪欲法**<br>
 abc480 [C](src/contests/abc480/c/main.ts)
