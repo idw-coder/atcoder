@@ -3,7 +3,7 @@ import { readFileSync } from 'fs';
 const input = readFileSync('/dev/stdin', 'utf8');
 const lines = input.trim().split('\n');
 
-/** tags: */
+/** tags: basics */
 
 const [S, T, U] = [lines[0], lines[1], lines[2]];
 
